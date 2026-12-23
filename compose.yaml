@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: stocktrail
+      POSTGRES_DB: stocktrail
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - inventory:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "stocktrail"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://stocktrail:local-demo@db:5432/stocktrail?sslmode=disable
+      REDIS_ADDR: cache:6379
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/v1/products"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  inventory:

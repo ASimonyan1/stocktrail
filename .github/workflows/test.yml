@@ -1,0 +1,69 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 2s
+          --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.26.x'
+      - name: Check formatting and vet
+        run: |
+          test -z "$(gofmt -l cmd internal)"
+          go vet ./...
+      - name: Run unit and integration tests with the race detector
+        env:
+          TEST_DATABASE_URL: postgres://test:test@127.0.0.1:5432/test?sslmode=disable
+          TEST_REDIS_ADDR: 127.0.0.1:6379
+        run: go test -race -v -count=1 ./...
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and start the demo
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: 40 buyers, 10 units and a retry
+        run: docker compose exec -T api /rush
+      - name: Verify the read path with and without Redis
+        run: |
+          set -euo pipefail
+          base=http://127.0.0.1:8080/v1/orders
+          id=$(curl -fsS "$base" -H 'Idempotency-Key: receipt' -H 'Content-Type: application/json' \
+            -d '{"items":[{"sku":"MUG","qty":1}]}' | jq -er .id)
+          read_order() {
+            curl -fsS -D headers -o "$1.json" "$base/$id"
+            grep -i "^x-cache: $1" headers
+          }
+          read_order MISS
+          read_order HIT
+          docker compose stop cache
+          read_order BYPASS
+          cmp MISS.json HIT.json
+          cmp HIT.json BYPASS.json
+      - if: failure()
+        run: docker compose logs

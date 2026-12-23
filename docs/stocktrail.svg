@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 222" width="960" height="222" role="img" aria-labelledby="title">
+  <title id="title">Stocktrail · Go, Gin, PostgreSQL, Redis · 10 коробок на складе</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.35">
+      <stop stop-color="#081828"/><stop offset="1" stop-color="#123747"/>
+    </linearGradient>
+    <pattern id="grid" width="100" height="50" patternUnits="userSpaceOnUse" x="21" y="12">
+      <path d="M0 0L100 50M0 50L100 0" fill="none" stroke="#62e5ca" stroke-opacity=".14"/>
+    </pattern>
+    <g id="box" stroke-linejoin="round" stroke="#0f2c3b" stroke-width="1.5">
+      <path d="M-45 22L0 0L45 22V72L0 94L-45 72Z"/>
+      <path d="M-45 22L0 44L45 22M0 44V94" fill="none"/>
+      <path d="M1 45L44 24V71L1 92Z" stroke="none" fill="#06253b" opacity=".34"/>
+      <path d="M-44 24L-1 45V92L-44 71Z" stroke="none" fill="#06253b" opacity=".12"/>
+      <path d="M-29 14L16 36V50L27 45V31L-18 9Z" fill="#fff" stroke="none" opacity=".56"/>
+      <path d="M-36 48L-15 58V70L-36 60Z" fill="#0c3042" stroke="none"/>
+      <path d="M-32 52V60M-28 54V62M-22 57V65M-19 59V67" stroke="#fff" stroke-width="1.2"/>
+    </g>
+    <clipPath id="frame"><rect width="960" height="222" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="222" fill="url(#bg)"/>
+    <path d="M573 0H960V222H406Z" fill="url(#grid)"/>
+    <g font-family="Verdana, DejaVu Sans, sans-serif">
+      <text x="42" y="57" fill="#62e5ca" font-size="15" font-weight="bold" letter-spacing="3">ORDER API</text>
+      <text x="38" y="130" fill="#f3f9ff" font-size="66" font-weight="bold" letter-spacing="-2">Stocktrail</text>
+      <text x="42" y="174" fill="#c1d9e8" font-size="20">Go   ·   Gin   ·   PostgreSQL   ·   Redis</text>
+    </g>
+    <use xlink:href="#box" x="721" y="26" fill="#62e5ca"/>
+    <use xlink:href="#box" x="671" y="51" fill="#62e5ca"/>
+    <use xlink:href="#box" x="771" y="51" fill="#62e5ca"/>
+    <use xlink:href="#box" x="621" y="76" fill="#62e5ca"/>
+    <use xlink:href="#box" x="721" y="76" fill="#62e5ca"/>
+    <use xlink:href="#box" x="821" y="76" fill="#62e5ca"/>
+    <use xlink:href="#box" x="571" y="101" fill="#62e5ca"/>
+    <use xlink:href="#box" x="671" y="101" fill="#ffb24c"/>
+    <use xlink:href="#box" x="771" y="101" fill="#62e5ca"/>
+    <use xlink:href="#box" x="871" y="101" fill="#62e5ca"/>
+  </g>
+</svg>
